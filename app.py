@@ -45,6 +45,47 @@ DB_PATH = os.path.join(BASE_DIR, "database.db")
 print("FLASK IS USING DB:", DB_PATH)
 
 
+# =========================================================
+# CREATE REQUIRED DATABASE TABLES
+# =========================================================
+
+def create_required_tables():
+
+    conn = sqlite3.connect(DB_PATH)
+
+    try:
+
+        conn.execute("""
+            CREATE TABLE IF NOT EXISTS web_leads (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                name TEXT,
+                mobile TEXT,
+                email TEXT,
+                service TEXT,
+                message TEXT,
+                address TEXT,
+                payment_type TEXT DEFAULT 'Pay at Visit',
+                status TEXT DEFAULT 'New',
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            )
+        """)
+
+        conn.commit()
+
+        print("DATABASE TABLE CHECK: web_leads OK")
+
+    except Exception as db_error:
+
+        print("DATABASE TABLE ERROR:", db_error)
+
+    finally:
+
+        conn.close()
+
+
+create_required_tables()
+
+
 app = Flask(__name__)
 
 CORS(
